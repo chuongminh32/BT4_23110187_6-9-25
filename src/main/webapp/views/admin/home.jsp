@@ -24,7 +24,7 @@
             <td>${c.id}</td>
             <td>${c.categoryname}</td>
             <td><img src="${pageContext.request.contextPath}/${c.icon}" width="50"/></td>
-            <td>${c.user.fullname}</td>
+            <td>${c.user.username}</td>
         </tr>
     </c:forEach>
 </table>

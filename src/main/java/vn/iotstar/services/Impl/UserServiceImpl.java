@@ -17,6 +17,12 @@ public class UserServiceImpl implements UserService{
 		return userDao.login(username, password);
 	}
 
+	@Override
+	public void update(User user) {
+		// TODO Auto-generated method stub
+		        userDao.update(user);
+	}
+
 
 
 }

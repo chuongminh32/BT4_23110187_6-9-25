@@ -8,8 +8,11 @@
 </head>
 <body class="container mt-4">
 
+
 <h3>Xin chào User: ${sessionScope.user.username}</h3>
 <a href="${pageContext.request.contextPath}/logout" class="btn btn-danger btn-sm">Logout</a>
+<a href="${pageContext.request.contextPath}/user/edit" class="btn btn-primary btn-sm ms-2">Chỉnh sửa thông tin</a>
+
 
 <h4 class="mt-4">Danh sách Category</h4>
 <table class="table table-bordered">
