@@ -14,8 +14,13 @@ import vn.iotstar.dao.CategoryDao;
 import vn.iotstar.dao.Impl.CategoryDaoImpl;
 import vn.iotstar.entity.Category;
 import vn.iotstar.entity.User;
+import jakarta.servlet.annotation.MultipartConfig;
 
-@WebServlet(urlPatterns = { "/manager/home" })
+@MultipartConfig(fileSizeThreshold = 1024 * 1024 * 1, // 1MB
+		maxFileSize = 1024 * 1024 * 10, // 10MB
+		maxRequestSize = 1024 * 1024 * 15 // 15MB
+)
+@WebServlet(urlPatterns = { "/manager/home", "/manager/insert", "/manager/edit", "/manager/delete" })
 public class HomeController extends HttpServlet {
 	CategoryDao cateDao = new CategoryDaoImpl();
 
@@ -30,8 +35,10 @@ public class HomeController extends HttpServlet {
 		String uri = req.getRequestURI();
 		User u = (User) req.getSession().getAttribute("user");
 
+//		if (uri.endsWith("/manager/home")) {
+//			req.setAttribute("listcate", cateDao.findByUserId(u.getId()));
 		if (uri.endsWith("/manager/home")) {
-			req.setAttribute("listcate", cateDao.findByUserId(u.getId()));
+			req.setAttribute("listcate", cateDao.findAll());
 			req.getRequestDispatcher("/views/manager/home.jsp").forward(req, resp);
 		} else if (uri.endsWith("/manager/insert")) {
 			req.getRequestDispatcher("/views/manager/category-add.jsp").forward(req, resp);
